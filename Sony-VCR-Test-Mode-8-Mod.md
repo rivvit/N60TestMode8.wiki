@@ -13,7 +13,7 @@ The purpose of this mod is to permanently put the Philips TDA9605H audio process
 
 To achieve this you will need to break the I²C traces going to the TDA9605H and insert a microcontroller between it and the primary I²C controller. The microcontroller will have one I²C interface configured with the address of the TDA9605H, which will receive frames from the primary I²C controller. When it receives a frame, it will modify the frame such that the necessary bits for toggling Test Mode 8 are set, then re-transmit it over a second I²C interface directly to the TDA9605H. This means that every frame sent to the audio processor will ensure that it stays in Test Mode 8.
 
-After you have completed the mod, the VCR can be easily wired back for standard operation just by removing the pairs of I²C wires from the breadboard and tying them together.
+After you have completed the mod, the VCR can be easily wired back for standard operation just by removing the pairs of I²C wires from the breadboard and tying them together. Please see [a note](#notes) on this at the bottom of the page.
 
 **WARNING**: This mod is destructive. You will be breaking two traces on the PCB, and you risk permanently damaging your VCR if you're not careful. Proceed at your own risk!
 
