@@ -13,9 +13,11 @@ The purpose of this mod is to permanently put the Philips TDA9605H audio process
 
 To achieve this you will need to break the I²C traces going to the TDA9605H and insert a microcontroller between it and the primary I²C controller. The microcontroller will have one I²C interface configured with the address of the TDA9605H, which will receive frames from the primary I²C controller. When it receives a frame, it will modify the frame such that the necessary bits for toggling Test Mode 8 are set, then re-transmit it over a second I²C interface directly to the TDA9605H. This means that every frame sent to the audio processor will ensure that it stays in Test Mode 8.
 
-After you have completed the mod, the VCR can be easily wired back for standard operation just by removing the pairs of I²C wires from the breadboard and tying them together. Please see [a note](#notes) on this at the bottom of the page.
+After you have completed the mod, the VCR can be easily wired back for standard operation just by removing the pairs of I²C wires from the breadboard and tying them together.
 
-**WARNING**: This mod is destructive. You will be breaking two traces on the PCB, and you risk permanently damaging your VCR if you're not careful. Proceed at your own risk!
+**WARNING 1**: This mod is destructive. You will be breaking two traces on the PCB, and you risk permanently damaging your VCR if you're not careful. Proceed at your own risk!
+
+**WARNING 2**: Modifying my Sony VCR as I have outlined below seems to have introduced some noise into both the analog audio output *and* the video — this includes the `PB RF` video signal as well. However, I have found that the noise can be removed by simply disconnecting the I²C data wire (`SDA`) that runs from the microcontroller to the audio processor after playback has started. Please make sure to do this for all recordings!
 
 ## Required Materials
 
@@ -132,6 +134,3 @@ RX 8 bytes: 7 50 7B C0 2 3A 40 40
 You should then be able to use an RTL-SDR to tap the `HF ADJ` pin from the `CN270` header in the VCR and observe/listen to the Left & Right carrier frequencies in an application like [SDR++](https://www.sdrpp.org/) (Direct Sampling "Q branch" option) while a tape with a known HiFi audio track is playing. Please note that there is a DC offset on the output signal, so make sure to use a capacitor to block the offset.
 
 ![Test Mode 8 SDR++](https://github.com/rivvit/N60TestMode8/assets/1877388/9ffc3c9d-cf69-4ab0-973b-1bf1107cf225)
-
-## Notes
-- After a little bit of testing, this mod appears to introduce a little bit of noise on the analog audio output connections of the VCR when both of the new I2C leads are tied together (e.g. mod chip removed). An easy fix in my case was to simply disconnect the clock line after playback had started. The noise instantly disappeared, and I was able to make a clean recording from the analog outs.
